@@ -1,0 +1,173 @@
+.wrapper {
+  --border: #e5e5e5;
+  --toolbar-bg: #f7f7f7;
+  --button-hover: #ececec;
+  --button-active: #dedede;
+  --text: #111;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--text);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  background: var(--toolbar-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--border);
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--button-hover);
+}
+
+.button.active {
+  background: var(--button-active);
+}
+
+.button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.content {
+  padding: 16px 20px;
+  min-height: 320px;
+  overflow-x: auto;
+}
+
+.content :global(.tiptap) {
+  outline: none;
+}
+
+.content :global(.tiptap p.is-editor-empty:first-child::before) {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #999;
+  pointer-events: none;
+}
+
+.content :global(.tiptap ul[data-type="taskList"]) {
+  list-style: none;
+  padding-left: 0;
+}
+
+.content :global(.tiptap ul[data-type="taskList"] li) {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.content :global(.tiptap ul[data-type="taskList"] li > label) {
+  margin-top: 4px;
+}
+
+.content :global(.tiptap ul[data-type="taskList"] li > div) {
+  flex: 1;
+}
+
+.content :global(.tiptap table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.content :global(.tiptap table td),
+.content :global(.tiptap table th) {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  vertical-align: top;
+  position: relative;
+}
+
+.content :global(.tiptap table th) {
+  background: var(--toolbar-bg);
+  font-weight: 600;
+  text-align: left;
+}
+
+.content :global(.tiptap blockquote) {
+  border-left: 3px solid var(--border);
+  margin-left: 0;
+  padding-left: 16px;
+  color: #555;
+}
+
+.content :global(.tiptap pre) {
+  background: #1e1e1e;
+  color: #f4f4f4;
+  padding: 12px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.content :global(.tiptap pre code) {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.content :global(.tiptap code) {
+  background: var(--toolbar-bg);
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 0.9em;
+}
+
+.content :global(.tiptap img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.content :global(.tiptap hr) {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 24px 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wrapper {
+    --border: #2a2a2a;
+    --toolbar-bg: #161616;
+    --button-hover: #262626;
+    --button-active: #333;
+    --text: #ededed;
+  }
+
+  .content :global(.tiptap pre) {
+    background: #0d0d0d;
+  }
+}
