@@ -237,6 +237,14 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
         title="Clear formatting"
         onClick={() => editor.chain().focus().clearNodes().unsetAllMarks().run()}
       />
+
+      <ToolbarDivider />
+
+      <ToolbarButton
+        label="{ } JSON"
+        title="Log JSON to console"
+        onClick={() => console.log(JSON.stringify(editor.getJSON(), null, 2))}
+      />
     </div>
   );
 }
